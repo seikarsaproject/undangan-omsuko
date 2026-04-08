@@ -5,7 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-$routes->get('/', 'Home::index');
+$routes->get('/', 'Undangan::index/forkompinda-kab-pati');
 
 // Rute buat halaman undangan (Frontend)
 $routes->get('/undangan/(:segment)', 'Undangan::index/$1');
