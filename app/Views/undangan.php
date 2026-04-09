@@ -210,6 +210,60 @@
         .logo-item:hover { transform: scale(1.1); }
         .logo-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
+        /* --- UI BUKU TAMU REFINED --- */
+        #daftar-ucapan {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        #daftar-ucapan::-webkit-scrollbar { width: 6px; }
+        #daftar-ucapan::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        .guest-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(229, 193, 88, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .guest-card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent);
+        }
+
+        .guest-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(229, 193, 88, 0.3);
+        }
+
+        .guest-info strong {
+            color: var(--accent);
+            font-size: 1.05rem;
+            display: block;
+        }
+
+        .guest-info small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         /* =======================================================
            RESPONSIVE MOBILE KHUSUS UNTUK HP
            ======================================================= */
@@ -412,17 +466,28 @@
 
                         <div class="divider-custom mb-4"><span style="font-size: 1.5rem;" class="font-serif">Buku Tamu</span></div>
                         
-                        <div id="daftar-ucapan" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                        <div id="daftar-ucapan">
                             <?php if(empty($daftarPesan)): ?>
-                                <p id="pesan-kosong" class="text-center opacity-50">Belum ada ucapan. Jadilah yang pertama!</p>
+                                <p id="pesan-kosong" class="text-center opacity-50 py-5">Belum ada ucapan. Jadilah yang pertama!</p>
                             <?php else: ?>
                                 <?php foreach($daftarPesan as $p): ?>
-                                    <div class="card card-custom p-3 mb-3" style="background: rgba(0,0,0,0.2);" data-aos="fade-left">
-                                        <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
-                                            <strong style="color: var(--accent);"><?= esc($p['nama_pengisi']) ?></strong>
-                                            <small class="badge <?= $p['kehadiran'] == 'Hadir' ? 'bg-success' : 'bg-danger' ?>"><?= esc($p['kehadiran']) ?></small>
+                                    <div class="guest-card" data-aos="fade-up">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="guest-avatar">
+                                                <?= strtoupper(substr(esc($p['nama_pengisi']), 0, 1)) ?>
+                                            </div>
+                                            <div class="guest-info flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                    <strong><?= esc($p['nama_pengisi']) ?></strong>
+                                                    <span class="badge rounded-pill <?= $p['kehadiran'] == 'Hadir' ? 'bg-success' : 'bg-danger' ?>" style="font-size: 0.65rem;">
+                                                        <?= esc($p['kehadiran']) ?>
+                                                    </span>
+                                                </div>
+                                                <p class="mb-0 opacity-75 italic" style="font-size: 0.95rem; line-height: 1.6;">
+                                                    "<?= esc($p['pesan']) ?>"
+                                                </p>
+                                            </div>
                                         </div>
-                                        <p class="mb-0 fs-6 opacity-75">"<?= esc($p['pesan']) ?>"</p>
                                     </div>
                                 <?php endforeach; ?>
                             <?php endif; ?>
@@ -551,17 +616,31 @@
                 btnSubmit.disabled = false;
                 alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
                 if (data.status === 'success') {
-                    alertBox.classList.add('alert-success'); alertBox.innerHTML = data.message; form.reset(); 
+                    alertBox.classList.add('alert-success'); 
+                    alertBox.innerHTML = data.message; 
+                    form.reset(); 
+                    
                     let pesanKosong = document.getElementById('pesan-kosong');
                     if(pesanKosong) pesanKosong.style.display = 'none';
+
                     let badgeColor = data.data.kehadiran === 'Hadir' ? 'bg-success' : 'bg-danger';
+                    let inisial = data.data.nama_pengisi.charAt(0).toUpperCase();
+
+                    // HTML baru yang sesuai dengan UI estetik
                     let htmlBaru = `
-                        <div class="card card-custom p-3 mb-3" style="background: rgba(0,0,0,0.2);">
-                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
-                                <strong style="color: var(--accent);">${data.data.nama_pengisi}</strong>
-                                <small class="badge ${badgeColor}">${data.data.kehadiran}</small>
+                        <div class="guest-card" style="border-color: var(--accent); background: rgba(229, 193, 88, 0.1);">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="guest-avatar">${inisial}</div>
+                                <div class="guest-info flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <strong>${data.data.nama_pengisi}</strong>
+                                        <span class="badge rounded-pill ${badgeColor}" style="font-size: 0.65rem;">
+                                            ${data.data.kehadiran}
+                                        </span>
+                                    </div>
+                                    <p class="mb-0 opacity-75">"${data.data.pesan}"</p>
+                                </div>
                             </div>
-                            <p class="mb-0 fs-6 opacity-75">"${data.data.pesan}"</p>
                         </div>
                     `;
                     document.getElementById('daftar-ucapan').insertAdjacentHTML('afterbegin', htmlBaru);
