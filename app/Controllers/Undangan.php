@@ -42,10 +42,28 @@ class Undangan extends BaseController
         return view('undangan', $data);
     }
 
-    // Fungsi tambahan untuk menangani kalau ada yang iseng cuma buka seikarsa.id doang
-    public function kosong()
+    public function daftarLink()
     {
-        return "<h1>Maaf, silakan gunakan link undangan spesifik Anda.</h1>";
+        $tamuModel = new TamuModel();
+        
+        $data = [
+            'title' => 'Admin - Daftar Link Undangan',
+            'semua_tamu' => $tamuModel->findAll() // Mengambil semua data dari tabel tamu
+        ];
+
+        return view('admin_tamu', $data);
+    }
+
+    public function daftarLink()
+    {
+        $tamuModel = new TamuModel();
+        
+        $data = [
+            'title' => 'Admin - Daftar Link Undangan',
+            'semua_tamu' => $tamuModel->findAll() // Mengambil semua data dari tabel tamu
+        ];
+
+        return view('admin_tamu', $data);
     }
 
     public function kirimRsvp()
