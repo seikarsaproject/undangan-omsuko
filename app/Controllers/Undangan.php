@@ -34,10 +34,15 @@ class Undangan extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
+        // --- INI DIA YANG HILANG SAYANG! ---
+        // Tarik data pesan dari database berdasarkan ID tamu
+        $daftarPesan = $this->rsvpModel->getPesanByTamuId($dataTamu['id']);
+
         // Siapkan data untuk dikirim ke view
         $data = [
-            'title' => 'Undangan Spesial - ' . $dataTamu['nama_komunitas'],
-            'tamu'  => $dataTamu
+            'title'       => 'Undangan Spesial - ' . $dataTamu['nama_komunitas'],
+            'tamu'        => $dataTamu,
+            'daftarPesan' => $daftarPesan // Kirim daftar pesan ke view
         ];
 
         return view('undangan', $data);
