@@ -124,26 +124,27 @@
 
     <script>
         function getTemplate(nama, link) {
-            return `Assalamu’alaikum Wr. Wb.
+    // Pastikan teks di bawah ini menempel ke kiri tanpa spasi awal
+    return `Assalamu'alaikum Wr. Wb.
 
-        Sugeng siang Sedulur PUSKOM PATI sedaya... 👋
+Sugeng siang Sedulur PUSKOM PATI sedaya... 👋
 
-        Tanpa mengurangi rasa hormat, menyambung tali silaturahmi antar sedulur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara:
+Tanpa mengurangi rasa hormat, menyambung tali silaturahmi antar sedulur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara:
 
-        ✨ *MILAD PUSKOM PATI KE-12 & HALAL BIHALAL* ✨
+✨ *MILAD PUSKOM PATI KE-12 & HALAL BIHALAL* ✨
 
-        Biar makin gayeng, yuk kumpul bareng pada:
+Biar makin gayeng, yuk kumpul bareng pada:
 
-        🗓️ *Hari/Tanggal:* Minggu, 19 April 2026
-        📍 *Tempat:* Perum Merpati Puri Jaya, Blok AC 6 No. 9, RT 05 RW 11, Desa Sukamantri, Kec. Pasar Kemis, Kab. Tangerang.
+🗓️ *Hari/Tanggal:* Minggu, 19 April 2026
+📍 *Tempat:* Perum Merpati Puri Jaya, Blok AC 6 No. 9, RT 05 RW 11, Desa Sukamantri, Kec. Pasar Kemis, Kab. Tangerang.
 
-        Kehadiran dan doa restu para sedulur semua sangat berarti buat kami. Mohon konfirmasinya melalui link ini ya:
-        🔗 ${link}
+Kehadiran dan doa restu para sedulur semua sangat berarti buat kami. Mohon konfirmasinya melalui link ini ya:
+🔗 ${link}
 
-        Matur nuwun sanget atas perhatiannya. Sampai ketemu di lokasi, Lur!
+Matur nuwun sanget atas perhatiannya. Sampai ketemu di lokasi, Lur!
 
-        Wassalamu’alaikum Wr. Wb.`;
-        }
+Wassalamu'alaikum Wr. Wb.`;
+}
 
         function copyOnly(link) {
             navigator.clipboard.writeText(link);
