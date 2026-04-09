@@ -5,10 +5,11 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-$routes->get('/', 'Undangan::index/forkompinda-kab-pati');
+// Halaman depan seikarsa.id mau diarahkan ke mana (bisa halaman error atau landing page kosong)
+$routes->get('/', 'Undangan::index'); 
 
-// Rute buat halaman undangan (Frontend)
-$routes->get('/undangan/(:segment)', 'Undangan::index/$1');
+// Ini rute dinamisnya (Menangkap kata apapun setelah seikarsa.id/...)
+$routes->get('(:segment)', 'Undangan::index/$1');
 
 // Rute buat Admin Import CSV
 $routes->get('/admin/import', 'Admin::import');

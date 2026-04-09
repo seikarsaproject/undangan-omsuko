@@ -18,27 +18,33 @@ class Undangan extends BaseController
 
     public function index($slug = null)
     {
+        // Jika tidak ada nama komunitas di URL
         if ($slug === null) {
-            return view('errors/html/error_404', ['message' => 'Tamu tidak ditemukan.']);
+            return "<h1>Maaf, silakan gunakan link undangan eksklusif yang telah diberikan.</h1>";
         }
 
-        $tamu = $this->tamuModel->getTamuBySlug($slug);
+        $tamuModel = new TamuModel();
+        
+        // Gunakan fungsi dari TamuModel kamu yang udah nampilin status 'aktif'
+        $dataTamu = $tamuModel->getTamuBySlug($slug);
 
-        if (!$tamu) {
-            return view('errors/html/error_404', ['message' => 'Link undangan tidak valid atau sudah dinonaktifkan.']);
+        // Jika URL ngasal atau statusnya tidak aktif
+        if (!$dataTamu) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
-        $daftarPesan = $this->rsvpModel->getPesanByTamuId($tamu['id']);
-
+        // Siapkan data untuk dikirim ke view
         $data = [
-            // UPDATE JUDUL & DRAF PESAN WA (UDAH DISESUAIKAN)
-            'title'       => 'Undangan Eksklusif Milad ke-12 PUSKOM PATI',
-            'tamu'        => $tamu,
-            'daftarPesan' => $daftarPesan,
-            'wa_message'  => "Yth. Ketua {$tamu['nama_komunitas']},\n\nAssalamu'alaikum Wr. Wb.\n\nDengan hormat, kami mengundang perwakilan rombongan {$tamu['nama_komunitas']} untuk hadir dalam acara sakral kami: *Milad ke-12 PUSKOM PATI & Halal Bihalal*.\n\nDetail lengkap acara dan konfirmasi kehadiran dapat diakses melalui link undangan digital eksklusif berikut:\n\n" . base_url('undangan/' . $slug) . "\n\nKehadiran dan doa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.\n\nWassalamu'alaikum Wr. Wb.\n\n*Panitia Milad 12 PUSKOM PATI*"
+            'tamu' => $dataTamu
         ];
 
         return view('undangan', $data);
+    }
+
+    // Fungsi tambahan untuk menangani kalau ada yang iseng cuma buka seikarsa.id doang
+    public function kosong()
+    {
+        return "<h1>Maaf, silakan gunakan link undangan spesifik Anda.</h1>";
     }
 
     public function kirimRsvp()
