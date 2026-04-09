@@ -75,6 +75,22 @@ class Undangan extends BaseController
 
     public function kirimRsvp()
     {
-        // ... (fungsi kirimRsvp tetep sama, nggak ada perubahan)
+        if ($this->request->isAJAX()) {
+            $data = [
+                'tamu_id'      => $this->request->getPost('tamu_id'),
+                'nama_pengisi' => $this->request->getPost('nama_pengisi'),
+                'kehadiran'    => $this->request->getPost('kehadiran'),
+                'pesan'        => $this->request->getPost('pesan'),
+            ];
+
+            if ($this->rsvpModel->save($data)) {
+                return $this->response->setJSON([
+                    'status'  => 'success',
+                    'message' => 'Konfirmasi berhasil dikirim! Matur nuwun, Lur.',
+                    'data'    => $data
+                ]);
+            }
+            return $this->response->setJSON(['status' => 'error', 'message' => 'Gagal simpan ke database.']);
+        }
     }
 }
