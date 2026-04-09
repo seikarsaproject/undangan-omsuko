@@ -35,7 +35,8 @@ class Undangan extends BaseController
 
         // Siapkan data untuk dikirim ke view
         $data = [
-            'tamu' => $dataTamu
+            'title' => 'Undangan Spesial - ' . $dataTamu['nama_komunitas'],
+            'tamu'  => $dataTamu
         ];
 
         return view('undangan', $data);
