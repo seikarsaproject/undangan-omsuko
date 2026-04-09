@@ -54,18 +54,6 @@ class Undangan extends BaseController
         return view('admin_tamu', $data);
     }
 
-    public function daftarLink()
-    {
-        $tamuModel = new TamuModel();
-        
-        $data = [
-            'title' => 'Admin - Daftar Link Undangan',
-            'semua_tamu' => $tamuModel->findAll() // Mengambil semua data dari tabel tamu
-        ];
-
-        return view('admin_tamu', $data);
-    }
-
     public function kirimRsvp()
     {
         // ... (fungsi kirimRsvp tetep sama, nggak ada perubahan)
