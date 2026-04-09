@@ -5,14 +5,14 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-// Halaman depan seikarsa.id mau diarahkan ke mana (bisa halaman error atau landing page kosong)
-$routes->get('/', 'Undangan::index'); 
-
-// Ini rute dinamisnya (Menangkap kata apapun setelah seikarsa.id/...)
-$routes->get('(:segment)', 'Undangan::index/$1');
-
-// Rute rahasia untuk melihat semua daftar link
+// 1. Rute yang spesifik (HARUS DI ATAS)
 $routes->get('rahasia-link-tamu', 'Undangan::daftarLink');
+
+// 2. Rute halaman utama
+$routes->get('/', 'Undangan::index');
+
+// 3. Rute dinamis/umum (HARUS DI PALING BAWAH)
+$routes->get('(:segment)', 'Undangan::index/$1');
 
 // Rute buat Admin Import CSV
 $routes->get('/admin/import', 'Admin::import');
