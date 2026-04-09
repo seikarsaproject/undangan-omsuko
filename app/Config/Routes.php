@@ -5,13 +5,9 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-// 1. Rute yang spesifik (HARUS DI ATAS)
 $routes->get('rahasia-link-tamu', 'Undangan::daftarLink');
-
-// 2. Rute halaman utama
+$routes->post('undangan/tambah-tamu', 'Undangan::tambahTamu'); // Jalur baru
 $routes->get('/', 'Undangan::index');
-
-// 3. Rute dinamis/umum (HARUS DI PALING BAWAH)
 $routes->get('(:segment)', 'Undangan::index/$1');
 
 // Rute buat Admin Import CSV

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use CodeIgniter\Exceptions\PageNotFoundException;
 use App\Models\TamuModel;
 use App\Models\RsvpModel;
 
@@ -52,6 +53,24 @@ class Undangan extends BaseController
         ];
 
         return view('admin_tamu', $data);
+    }
+
+    public function tambahTamu()
+    {
+        $tamuModel = new TamuModel();
+        $nama = $this->request->getPost('nama_komunitas');
+        
+        // Generate slug otomatis (Mawar Pati -> mawar-pati)
+        $slug = url_title($nama, '-', true);
+
+        $tamuModel->save([
+            'nama_komunitas' => $nama,
+            'slug'           => $slug,
+            'token'          => bin2hex(random_bytes(4)), // Token acak 8 karakter
+            'status'         => 'aktif'
+        ]);
+
+        return redirect()->to('/rahasia-link-tamu')->with('success', 'Tamu berhasil ditambahkan!');
     }
 
     public function kirimRsvp()
