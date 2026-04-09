@@ -319,7 +319,7 @@
                                         <h5 class="fw-bold" style="color: var(--accent); letter-spacing: 1px;">TEMPAT</h5>
                                         <h4 class="font-serif mt-3">Perum Merpati Puri Jaya</h4>
                                         <p class="mb-4 opacity-75" style="font-size: 0.9rem; line-height: 1.6;">Jl. Merpati Modena 1 No.4 Blok AC3,<br>Sukamantri, Kec. Pasar Kemis,<br>Kab. Tangerang, Banten 15560</p>
-                                        <a href="maps.google.com/1" target="_blank" class="btn btn-outline-light rounded-pill px-4" style="border-color: var(--accent); color: var(--accent);">
+                                        <a href="https://maps.app.goo.gl/V4MPB171BtLEmYCr9" target="_blank" class="btn btn-outline-light rounded-pill px-4" style="border-color: var(--accent); color: var(--accent);">
                                             <i class="bi bi-map me-2"></i> Lihat Google Maps
                                         </a>
                                     </div>
