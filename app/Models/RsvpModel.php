@@ -1,12 +1,15 @@
 <?php
+
 namespace App\Models;
+
 use CodeIgniter\Model;
 
 class RsvpModel extends Model
 {
-    protected $table            = 'rsvp_tamu';
+    protected $table            = 'rsvp_tamu'; // Pastikan namanya rsvp_tamu
     protected $primaryKey       = 'id';
     protected $allowedFields    = ['tamu_id', 'nama_pengisi', 'kehadiran', 'pesan'];
+    protected $useTimestamps    = false; // Karena kita pakai DEFAULT current_timestamp() di DB
 
     public function getPesanByTamuId($tamu_id)
     {
